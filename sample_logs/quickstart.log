@@ -1,0 +1,4 @@
+2026-01-01T12:00:00Z 192.0.2.10 GET /api/status 200 100ms
+{"timestamp":"2026-01-01T12:00:01Z","ip":"192.0.2.11","method":"GET","path":"/api/status","status":200,"response_time":"0.14s"}
+2026-01-01T12:00:02Z 192.0.2.10 GET /api/reports 503 90ms
+partial log entry

@@ -6,6 +6,38 @@ The analyzer generates operational insights such as status code distributions, t
 
 ---
 
+## Quick start
+
+Use Python 3.11 or newer. The CLI uses Rich for its terminal tables.
+
+```bash
+git clone https://github.com/RayanBadarCS/robust-log-analyzer-cli.git
+cd robust-log-analyzer-cli
+python -m venv .venv
+```
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py sample_logs/quickstart.log
+```
+
+**Linux or macOS**
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py sample_logs/quickstart.log
+```
+
+The [sample](sample_logs/quickstart.log) contains plain-text and JSON entries plus one incomplete line. The report should show **4 total, 3 valid, and 1 malformed** line. `/api/status` averages **120.00 ms** across two requests.
+
+Keep the same Python executable to analyze another file. For example, after activating the virtual environment, run `python main.py path/to/server.log`.
+
+## Generate a larger sample
+
+Run `python scripts/generate_logs.py` from the repository root with your virtual environment active. This overwrites `sample_logs/sample.log` with 1,000 generated entries. Analyze that file with `python main.py sample_logs/sample.log`.
+
 ## Features
 
 - Parses traditional server log formats
@@ -36,7 +68,7 @@ The analyzer generates operational insights such as status code distributions, t
 ## Project Structure
 
 ```text
-log-analyzer/
+robust-log-analyzer-cli/
 │
 ├── analyzer/
 │   ├── __init__.py
@@ -52,6 +84,7 @@ log-analyzer/
 │   └── generate_logs.py
 │
 ├── sample_logs/
+│   ├── quickstart.log
 │   └── sample.log
 │
 ├── main.py
@@ -59,75 +92,6 @@ log-analyzer/
 ├── ANSWERS.md
 ├── requirements.txt
 └── .gitignore
-```
-
----
-
-## Installation
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/nayar-900/robust-log-analyzer-cli
-cd log-analyzer
-```
-
----
-
-### 2. Create Virtual Environment
-
-#### Windows
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-#### Linux / macOS
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
----
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Generate Sample Logs
-
-The repository includes a development log generator that creates realistic mixed-format log files containing:
-
-- Valid log entries
-- JSON log entries
-- Malformed lines
-- Partial writes
-- Mixed response time formats
-
-Run:
-
-```bash
-python scripts/generate_logs.py
-```
-
-Generated file:
-
-```text
-sample_logs/sample.log
-```
-
----
-
-## Run the Analyzer
-
-```bash
-python main.py sample_logs/sample.log
 ```
 
 ---
@@ -170,28 +134,6 @@ Instead of crashing or silently discarding invalid data, the analyzer:
 - regex
 - dataclasses
 - collections
-
----
-
-## Running on a Fresh Machine
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Generate sample logs:
-
-```bash
-python scripts/generate_logs.py
-```
-
-Run analyzer:
-
-```bash
-python main.py sample_logs/sample.log
-```
 
 ---
 
