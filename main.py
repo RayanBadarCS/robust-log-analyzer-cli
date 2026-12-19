@@ -45,15 +45,7 @@ def display_report(analyzer):
     slow_table.add_column("Endpoint")
     slow_table.add_column("Average Response Time")
 
-    averages = []
-
-    for path, times in analyzer.endpoint_times.items():
-        avg = sum(times) / len(times)
-        averages.append((path, avg))
-
-    averages.sort(key=lambda x: x[1], reverse=True)
-
-    for path, avg in averages[:5]:
+    for path, avg in analyzer.slowest_endpoints():
         slow_table.add_row(path, f"{avg:.2f} ms")
 
     console.print(slow_table)
