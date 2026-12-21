@@ -60,6 +60,11 @@ def main():
         "logfile",
         help="Path to log file"
     )
+    parser.add_argument(
+        "--plain",
+        action="store_true",
+        help="Print the plain-text report instead of Rich tables"
+    )
 
     args = parser.parse_args()
 
@@ -77,7 +82,10 @@ def main():
                 else:
                     analyzer.process_malformed()
 
-        display_report(analyzer)
+        if args.plain:
+            print(analyzer.generate_report())
+        else:
+            display_report(analyzer)
 
     except FileNotFoundError:
         console.print(
