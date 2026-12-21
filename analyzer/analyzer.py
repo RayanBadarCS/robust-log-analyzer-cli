@@ -1,4 +1,4 @@
-from collections import Counter, defaultdict
+from collections import Counter
 
 
 class LogAnalyzer:
@@ -11,7 +11,7 @@ class LogAnalyzer:
         self.ip_counter = Counter()
         self.anomaly_counts = Counter()
 
-        self.endpoint_times = defaultdict(list)
+        self._endpoint_latencies: dict[str, tuple[float, int]] = {}
 
     def process_entry(self, entry):
         self.valid_lines += 1
@@ -21,15 +21,22 @@ class LogAnalyzer:
 
         self.ip_counter[entry.ip] += 1
 
-        self.endpoint_times[entry.path].append(
-            entry.response_time_ms
-        )
+        total, count = self._endpoint_latencies.get(entry.path, (0.0, 0))
+        self._endpoint_latencies[entry.path] = (total + entry.response_time_ms, count + 1)
 
     def process_malformed(self):
         self.malformed_lines += 1
-    
+
     def process_anomaly(self, anomaly_type):
         self.anomaly_counts[anomaly_type] += 1
+
+    def slowest_endpoints(self):
+        """Return up to five endpoints in descending order of average latency."""
+        averages = [
+            (path, total / count)
+            for path, (total, count) in self._endpoint_latencies.items()
+        ]
+        return sorted(averages, key=lambda item: item[1], reverse=True)[:5]
 
     def generate_report(self):
         report = []
@@ -52,15 +59,7 @@ class LogAnalyzer:
 
         report.append("\nSlowest Endpoints:")
 
-        averages = []
-
-        for path, times in self.endpoint_times.items():
-            avg = sum(times) / len(times)
-            averages.append((path, avg))
-
-        averages.sort(key=lambda x: x[1], reverse=True)
-
-        for path, avg in averages[:5]:
+        for path, avg in self.slowest_endpoints():
             report.append(f"  {path}: {avg:.2f}ms")
 
         return "\n".join(report)
