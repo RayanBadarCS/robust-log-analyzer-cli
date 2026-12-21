@@ -34,6 +34,16 @@ The [sample](sample_logs/quickstart.log) contains plain-text and JSON entries pl
 
 Keep the same Python executable to analyze another file. For example, after activating the virtual environment, run `python main.py path/to/server.log`.
 
+## Run the tests
+
+Run the regression suite from the repository root:
+
+```bash
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+The same suite runs automatically in GitHub Actions for pushes to `main` and pull requests targeting `main`.
+
 ## Generate a larger sample
 
 Run `python scripts/generate_logs.py` from the repository root with your virtual environment active. This overwrites `sample_logs/sample.log` with 1,000 generated entries. Analyze that file with `python main.py sample_logs/sample.log`.
