@@ -37,6 +37,14 @@ class EndpointLatencyTests(unittest.TestCase):
         self.assertIn("Slowest Endpoints:", report)
         self.assertNotIn("/api/", report)
 
+    def test_plain_report_uses_aggregated_average(self):
+        analyzer = LogAnalyzer()
+
+        analyzer.process_entry(entry("/api/status", 100))
+        analyzer.process_entry(entry("/api/status", 140))
+
+        self.assertIn("  /api/status: 120.00ms", analyzer.generate_report())
+
 
 if __name__ == "__main__":
     unittest.main()
