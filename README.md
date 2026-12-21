@@ -32,7 +32,7 @@ python -m venv .venv
 
 The [sample](sample_logs/quickstart.log) contains plain-text and JSON entries plus one incomplete line. The report should show **4 total, 3 valid, and 1 malformed** line. `/api/status` averages **120.00 ms** across two requests.
 
-Keep the same Python executable to analyze another file. For example, after activating the virtual environment, run `python main.py path/to/server.log`.
+Keep the same Python executable to analyze another file. For example, after activating the virtual environment, run `python main.py path/to/server.log`. Add `--plain` to print the same analysis as plain text for piping or log archival, for example `python main.py path/to/server.log --plain`.
 
 ## Run the tests
 
